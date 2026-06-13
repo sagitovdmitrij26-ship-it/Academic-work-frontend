@@ -1,0 +1,50 @@
+/* Зададим стили форме */
+#registrastionForm {
+  /* рамка для формы */
+  border: 4px solid;
+  /* ширина формы по контекту */
+  width: fit-content;
+  /* высота формы по контенту */
+  height: fit-content;
+  /* положен форму в центре страницы */
+  margin: auto;
+  /* цвет фона формы */
+  background: rgb(236, 243, 144);
+}
+
+/* Каждая строка label и input лежит в отдельном div поэтому зададим flex для правильного расположения на форме */
+
+#registrastionForm > div {
+  display: flex;
+  /* Разложим элементы по разным сторонам на форме */
+  justify-content: space-between;
+  /* Зададим отступы между элементами снизу */
+  margin-bottom: 12px;
+  gap: 24px;
+}
+
+/* Изменим стиль и размер текста заголовка формы  */
+#registrastionForm > h2 {
+    font-size: 24px;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+
+/* базовая рамка для всех полей (вместо стандартной чёрной браузера) */
+#registrastionForm input {
+  border: 2px solid #999;
+  padding: 4px 8px;
+}
+
+/* обводка при фокусе — отдельно от border, её тоже нужно задать */
+#registrastionForm input:focus {
+  outline: 2px solid #666;
+}
+
+/* valid - поле заполнено правильно, invalid - поле заполнено неправильно */
+#registrastionForm input.valid {
+  border: 4px solid green;
+}
+
+#registrastionForm input.invalid {
+  border: 4px solid red;
+}

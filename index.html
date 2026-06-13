@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    
+    <!-- Моздание формы с id -->
+    <form action="#test.php" id="registrastionForm">
+      <!-- Создадим div для первого поля ввода имени пользователя -->
+       <!-- Заголовок формы регистрации -->
+    <h2>регистрация нового пользователя</h2>
+      <div>
+        <!-- подпись к полю ввода имени -->
+        <label for="firstname">Введите имя:</label>
+        <!-- Поле ввода имени -->
+        <input type="text" id="firstname" name="firstname" />
+      </div>
+      <div>
+        <!-- подпись к полю ввода Фамилии -->
+        <label for="surname">Введите фамилию:</label>
+        <!-- Поле ввода Фамилии -->
+        <input type="text" id="surname" name="surname" />
+      </div>
+      <div>
+        <!-- подпись к полю ввода email -->
+        <label for="email">Введите email:</label>
+        <!-- Поле ввода email -->
+        <input type="text" id="email" name="email" />
+      </div>
+      <div>
+        <!-- подпись к полю ввода пароля -->
+        <label for="password">Введите пароль:</label>
+        <!-- Поле ввода пароля -->
+        <input type="password" id="password" name="password" />
+      </div>
+      <div>
+        <!-- подпись к полю ввода повтор пароля -->
+        <label for="repeatPassword">Повторите пароль:</label>
+        <!-- Поле повтора пароля -->
+        <input type="password" id="repeatPassword" name="repeatPassword" />
+      </div>      
+    </form>
+    <script src="dz1Script.js"></script>
+  </body>
+</html>
