@@ -1,50 +1,83 @@
-/* Зададим стили форме */
-#registrastionForm {
-  /* рамка для формы */
-  border: 4px solid;
-  /* ширина формы по контекту */
-  width: fit-content;
-  /* высота формы по контенту */
-  height: fit-content;
-  /* положен форму в центре страницы */
-  margin: auto;
-  /* цвет фона формы */
-  background: rgb(236, 243, 144);
-}
-
-/* Каждая строка label и input лежит в отдельном div поэтому зададим flex для правильного расположения на форме */
-
-#registrastionForm > div {
+/* Стили блока с полями внутри формы */
+.orderForm {
+  /* Включаем flex-раскладку */
   display: flex;
-  /* Разложим элементы по разным сторонам на форме */
-  justify-content: space-between;
-  /* Зададим отступы между элементами снизу */
-  margin-bottom: 12px;
-  gap: 24px;
+  /* Располагаем поля в столбец */
+  flex-direction: column;
+  /* Выравниваем поля по центру по оси X */
+  align-items: center;
+  /* Расстояние между полями — 20px */
+  gap: 20px;
 }
 
-/* Изменим стиль и размер текста заголовка формы  */
-#registrastionForm > h2 {
-    font-size: 24px;
-    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+/* Фон модального окна */
+.modal-backdrop {
+  /* По умолчанию фон скрыт */
+  display: none;
+  /* Фиксируем фон поверх всей страницы */
+  position: fixed;
+  top: 0;
+  left: 0;
+  /* Растягиваем на весь экран */
+  width: 100%;
+  height: 100%;
+  /* Полупрозрачное затемнение */
+  background: rgba(0, 0, 0, 0.5);
+  /* Центрируем форму внутри фона */
+  justify-content: center;
+  align-items: center;
+  /* Фон поверх остального содержимого страницы */
+  z-index: 10;
 }
 
-/* базовая рамка для всех полей (вместо стандартной чёрной браузера) */
-#registrastionForm input {
-  border: 2px solid #999;
-  padding: 4px 8px;
+/* Стили формы */
+form {
+  /* Относительное позиционирование для кнопки закрытия */
+  position: relative;
+  /* Включаем flex-раскладку */
+  display: flex;
+  /* Выравниваем содержимое по центру по оси Y */
+  justify-content: center;
+  /* Выравниваем содержимое по центру по оси X */
+  align-items: center;
+  /* Рамка формы */
+  border: 2px solid;
+  /* Фоновое изображение формы */
+  background-image: url(fon.jpg);
+  /* Растягиваем фон на всю форму */
+  background-size: 100% 100%;
+  /* Не повторяем фоновое изображение */
+  background-repeat: no-repeat;
+  /* Ширина формы */
+  width: 400px;
+  /* Высота формы */
+  height: 400px;
+  /* Убираем внешние отступы (центрирование через .modal-backdrop) */
+  margin: 0;
 }
 
-/* обводка при фокусе — отдельно от border, её тоже нужно задать */
-#registrastionForm input:focus {
-  outline: 2px solid #666;
+/* Ширина полей ввода */
+.orderForm input,
+.orderForm textarea {
+  width: 80%;
+  max-width: 300px;
 }
 
-/* valid - поле заполнено правильно, invalid - поле заполнено неправильно */
-#registrastionForm input.valid {
-  border: 4px solid green;
-}
-
-#registrastionForm input.invalid {
-  border: 4px solid red;
+/* Стили кнопки закрытия «X» */
+.close {
+  /* Абсолютное позиционирование относительно form */
+  position: absolute;
+  /* Располагаем в правом верхнем углу */
+  top: 10px;
+  right: 10px;
+  /* Кнопка поверх остальных элементов формы */
+  z-index: 1;
+  font-size: 24px;
+  /* Жирный крестик */
+  font-weight: bold;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 2px 8px;
+  border-radius: 4px;
+  cursor: pointer;
 }

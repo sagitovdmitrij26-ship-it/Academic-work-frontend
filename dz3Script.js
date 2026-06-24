@@ -95,5 +95,8 @@ const auto = [
 for (let j = 0; j < auto.length; j++) {
   //выведем на экран нужные строки как по заданию
   document.writeln(auto[j].whatColor() + "<br>");
-  document.writeln(auto[j].autoInfo() + "<br>");
+  document.writeln(auto[j].autoInfo() + "<br>"); 
 }
+
+//можно ли объединить в одну запись auto[j].whatColor().autoInfo()?????????????????
+//используем цикл чтобы вывести все машины. 1000 функций писать же не надо если цикл?????????????????????

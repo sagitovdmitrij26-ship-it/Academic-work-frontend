@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <button id="btn-design">Оформление заказа</button>
+    <div class="modal-backdrop" id="modal-backdrop">
+        <form action="">
+            <span class="close">X</span>
+            <div class="orderForm">
+                <input type="text" id="name-customer" placeholder="Введите имя" required>
+                <input type="text" id="catalogNumber" placeholder="Введите номер" required>
+                <input type="text" id="quantity" placeholder="Введите количество" required>
+                <textarea id="comment" placeholder="Комментарий к заказу" rows="4" cols="40"></textarea>
+                <input type="submit" id="placeOrder" value="Оформление заказа">
+            </div>
+        </form>
+    </div>
+    <script src="dz4Script.js"></script>
+</body>
+
+</html>
