@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style6.css" />
+  </head>
+  <body>
+    <!-- создание всплывающего окна для выбора фигуры =======================================================-->
+    <p>
+      выберите фигуру из выпадающего списка! <br />
+      <select name="фигура" id="figure">
+        <option selected>выберите фигуру</option>
+        <option value="1">Круг</option>
+        <option value="2">Треугольник</option>
+      </select>
+    </p>
+    <!-- Блок треугольника================================================================================== -->
+    <div class="blockTriangle none">
+      <div class="r-triangle">
+        <p>введите высоту треугольника:</p>
+        <input type="text" id="h-triangle" />
+        <p>введите длину основания треугольника:</p>
+        <input type="text" id="a-triangle" /><br><br>
+        <button id="btn-triangle">рассчитать площадь треугольника</button>
+        <p id="result-triangle"></p>
+      </div>
+      <img src="image-dz6/triangle.png" alt="" />
+    </div>
+    <!-- ==================================================================================================== -->
+    <!-- Блок круга========================================================================================== -->
+    <div class="blockCircle none">
+      <div class="r-circle">
+        <p>введите радиус</p>
+        <input type="text" id="r-circle" />
+        <button id="btn-circle">рассчитать площадь круга</button>
+        <p id="result-circle"></p>
+      </div>
+      <img src="image-dz6/image-12.png" alt="" />
+    </div>
+    <!-- ==================================================================================================== -->
+    <script src="dz6Script.js"></script>
+  </body>
+</html>
