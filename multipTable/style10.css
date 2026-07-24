@@ -1,9 +1,26 @@
 /* стили для canvas */
 #root canvas {
-    display: block; /* canvas как блок (без зазора снизу */
-    margin: 0 auto; /* Центрирование по горизонтали */
-    border: 4px solid; /* рамка для холста */
+  display: block; /* canvas как блок (без зазора снизу */
+  margin: 0 auto; /* Центрирование по горизонтали */
+  border: 4px solid; /* рамка для холста */
 }
 
+.gameMenu {
+  display: flex;
+  flex-direction: column;
+}
 
+.NewGame {
+  height: 30px;
+}
 
+section {
+  display: flex;
+  justify-content: space-evenly;
+  margin-top: 50px;
+}
+.multiplicTableBtn {
+  display: flex;
+  margin-bottom: 4px;
+  width: 50px;
+}
