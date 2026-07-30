@@ -1,15 +1,11 @@
 /* стили для canvas */
 #root canvas {
+  position: relative;
   display: block; /* canvas как блок (без зазора снизу */
   margin: 0 auto; /* Центрирование по горизонтали */
   border: 4px solid; /* рамка для холста */
+  /* display: none; */
 }
-
-.gameMenu {
-  display: flex;
-  flex-direction: column;
-}
-
 .NewGame {
   height: 30px;
 }
@@ -21,6 +17,32 @@ section {
 }
 .multiplicTableBtn {
   display: flex;
-  margin-bottom: 4px;
-  width: 50px;
+  justify-content: center; /* текст по центру по горизонтали */
+  align-items: center; /* текст по центру по вертикали */
+  width: 60px;
+  height: 35px;
+  font-size: 16px; /* размер текста */
+  font-weight: bold; /* жирный */
+  color: black; /* цвет текста */
+  font-family: Arial, sans-serif;
+}
+#multiplicationTableButton {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 колонки */
+  gap: 8px;
+  padding: 10px;
+  
+}
+
+.notificationWindow {
+  position: fixed;
+  display: none;
+  border-radius: 20px;
+  border: 2px solid black;
+  padding: 20px;
+  background: white;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
 }

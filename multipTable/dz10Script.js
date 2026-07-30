@@ -1,6 +1,10 @@
+/* вызовем окно уведомлений при окончании игры */
 /* Смысл игры следующий: сверху экрана на подобии тетриса будет падать в произвольном порядке произведение двух чисел (например произведение
 2х4 в таюблице умножения на 2). Снизу поля будет ряд с числами, где будут правильные ответы.
 Нужно будет поставить кубик сверху падающий на правильнеый ответ */
+
+const multipButtons = document.querySelector("#multiplicationTableButton");
+const root = document.querySelector("#root"); //Получение контейнера root в JS
 /*=========================================1.создадим класс view для отображения холста на экране======================================*/
 //===================================================================================================================================
 class view {
@@ -21,6 +25,19 @@ class view {
 
     this.element.append(this.canvas); // добавляем на страницу игровое поле (canvas)
   }
+
+   renderEndScreen({ mistakes }) {
+    this.clearField();
+    this.ctx.fillStyle = "#333";
+    this.ctx.fillRect(0, 0, this.width, this.height);
+    this.ctx.fillStyle = "white";
+    this.ctx.font = "24px Arial";
+    this.ctx.textAlign = "center";
+    this.ctx.textBaseline = "middle";
+    this.ctx.fillText("Игра окончена", this.width / 2, this.height / 2 - 30);
+    this.ctx.fillText(`Ошибок: ${mistakes}`, this.width / 2, this.height / 2 + 20);
+  }
+
   /* 10. Напишем основной метод, который вызывает остальные методы дял работы игры=======================================================  */
   //метод будет вызываться снаружи и вызывать методы, которые вызываются внутри view
   render(state) {
@@ -101,12 +118,27 @@ class view {
 
 /*=================================================3.создадим класс Game - логику игры==================================================*/
 //====================================================================================================================================
+//создадим контейнер для уведомления
+const notificationWindow = document.createElement("div");
+notificationWindow.classList.add("notificationWindow"); //добавим класс уведомлению чтобы добавить стилей в CSS
+notificationWindow.textContent = ""; //добавление текста в зависимости от того, что произошло
+notificationWindow.style.display = "none"; // скроем по умолчанию уведомление
+
 class Game {
-  //в классе Game создаем поля класса, т.к. снаружи ничего не передается (все создается внутри класса)
-  /* multifield = this.createMultifield(); */ //поле класса для создания новой игры поля умножения.
-  activeMulti = this.createMultif(); // Активная таблица умножения (2,3,4,5,6,7,8,9,10)
-  fallingBlock = this.createNewWork(); //вызов в game метода моздания кубика
-  answerColumn = []; //пустой массив для добавления в него в методе hasCollution() столюика где расположен правильный ответ
+  answerColumn = [];
+
+  constructor() {
+    this.score = 0;
+    this.mistakes = 0;
+    this.isGameOver = false;
+    this.createMultif();
+    this.createNewWork();
+  }
+
+  resetResult() {
+    this.score = 0;
+    this.mistakes = 0;
+  }
   //метод для получения объекта с данными  для метода render во view (render(state))
   getState() {
     return {
@@ -121,10 +153,34 @@ class Game {
       //получим в объекте начальное положение падающего кубика по вертикали (задано в createNewWork())
       pieceY: this.pieceY,
       answerColumn: this.answerColumn,
+      //отобразим холичество очков
+      score: this.score,
+      //отобразим количество ошибок
+      mistakes: this.mistakes,
     };
   }
+  updateMistakes() {
+    if (this.bottomAnswer[this.pieceX] !== this.answer) {
+      this.mistakes += 1;
+    }
+  }
+
+  endGame() {
+    this.isGameOver = true;
+    gameView.renderEndScreen({ mistakes: this.mistakes });
+    root.style.display = "block";
+    gameView.canvas.style.display = "block";
+    multipButtons.style.display = "grid";
+    notificationWindow.style.display = "block";
+    notificationWindow.textContent = `Игра окончена! Ошибок: ${this.mistakes}`;
+    setTimeout(() => {
+      notificationWindow.style.display = "none";
+    }, 3000);
+  }
+
   /*4. метод создания новой игры  ================================================================================*/
   createMultif() {
+    this.remainingB = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; //Массив чисел для второго множителя
     this.a = Math.floor(
       Math.random() * 9 + 2,
     ); /* первый множитель a. Будет изменяться от 2 до 10. Активная таблица умножения
@@ -140,8 +196,14 @@ class Game {
   }
   /*5. теперь создадим метод для создания нового падающего кубика сверху страницы ==============================*/
   createNewWork() {
-    //случайно определим второй множитель (0-0.999 * 10 + 1)
-    this.b = Math.floor(Math.random() * 10 + 1);
+    if (this.remainingB.length === 0) {
+      this.endGame();
+      return;
+    }
+
+    const index = Math.floor(Math.random() * this.remainingB.length);
+    this.b = this.remainingB.splice(index, 1)[0];
+
     /* В таком случае правильный ответ будет расчитываться следующим образом */
     this.answer = this.a * this.b; // например a=2 * (0.2 * 10 + 1) = 2 * 3 = 6
     /* Строка которая будет изображена на падающем кубике */
@@ -154,25 +216,18 @@ class Game {
   }
   /* метод движения вниз по стрелке вниз  ================================================================================*/
   moveIsDown() {
-    this.pieceY++; //увеличиваем значение pieceY потому что в game существует это величина (строки по вертикали) а не y (координата в px)
-    if (this.hasCollution()) {
-    }
+    this.pieceY++;
+    this.hasCollution();
   }
   /* метод движения влево по стрелке влево  ================================================================================*/
   moveIsLeft() {
-    this.pieceX--; //Движение влево
-    if (this.hasCollution()) {
-      //если блок упирается в левую стенку поля то тогда движение вправо и вниз
-      this.activeMulti.x++;
-    }
+    this.pieceX--;
+    this.hasCollution();
   }
   /* метод движения вправо по стрелке вправо  ================================================================================*/
   moveIsRight() {
-    //аналогично при столкновении со стенкой при движении вправо.
     this.pieceX++;
-    if (this.hasCollution()) {
-      this.activeMulti.x--;
-    }
+    this.hasCollution();
   }
   /* метод для проверки столкновения со стенками игрового поля ================================================================================*/
   hasCollution() {
@@ -182,50 +237,67 @@ class Game {
       this.pieceX = 0;
     }
     if (this.pieceX > 9) {
-      //Если кубик смещается на колонку мбольшую 10 (вправо) то он остается в начале справа на 9 колонке
+      //Если кубик смещается на колонку большую 10 (вправо) то он остается в начале справа на 9 колонке
       this.pieceX = 9;
     }
     /* Рассмотри случай правильного положения падающего кубика при дохождения им до 18 строки */
     if (this.pieceY >= 18) {
-      if (this.bottomAnswer[this.pieceX] === this.answer) {
+      const isCorrect = this.bottomAnswer[this.pieceX] === this.answer;
+
+      if (isCorrect) {
+        this.score += 1;
         this.answerColumn.push(this.pieceX);
+        notificationWindow.style.display = "block";
+        notificationWindow.textContent = "Верно!!!";
+      } else {
+        this.mistakes += 1;
+        notificationWindow.style.display = "block";
+        notificationWindow.textContent = "Ошибка!!!";
       }
+
+      setTimeout(() => {
+        notificationWindow.style.display = "none";
+      }, 1500);
+
       this.createNewWork();
       this.pieceY = 0;
     }
   }
   /* метод открытия того варианта умножения в зависимости от кнопки которую нажал пользователь================================================= */
   startTable(k) {
-    this.a = k; //выбранная таблица пользователем
-    this.bottomAnswer = []; //пустой массив, куда будут добавляться числа выбранной таблицы
+    this.isGameOver = false;
+    this.a = k;
+    this.bottomAnswer = [];
     for (let i = 1; i <= 10; i++) {
       this.bottomAnswer.push(this.a * i);
     }
-    this.remainingB = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; // если уже добавили
+    this.remainingB = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     this.answerColumn = [];
+    this.resetResult();
     this.createNewWork();
   }
 }
 
-const root = document.querySelector("#root"); //Получение контейнера root в JS
-const gameView = new view(root, 600, 600, 20, 10); //создание объекта view для отображения игрового поля
+const gameView = new view(root, 600, 600, 20, 10);
 const game = new Game();
+document.querySelector("section").appendChild(notificationWindow);
 
 /* назначим клавишам движение блока */
 document.addEventListener("keydown", (event) => {
-  // (addEventListener) прослушаем событие (keydown) нажатие на клавиши
-  switch (event.key /* Обратимся к нажатой клавиши по имени в event */) {
-    case "ArrowDown": //движение вниз
-      game.moveIsDown(); //вызов метода движения вниз
-      gameView.render(game.getState());
+  if (game.isGameOver) return;
+
+  switch (event.key) {
+    case "ArrowDown":
+      game.moveIsDown();
+      if (!game.isGameOver) gameView.render(game.getState());
       break;
-    case "ArrowLeft": //движения влево
-      game.moveIsLeft(); //вызов метода движения влево
-      gameView.render(game.getState());
+    case "ArrowLeft":
+      game.moveIsLeft();
+      if (!game.isGameOver) gameView.render(game.getState());
       break;
-    case "ArrowRight": //движения вправо
-      game.moveIsRight(); //вызов метода движения вправо
-      gameView.render(game.getState());
+    case "ArrowRight":
+      game.moveIsRight();
+      if (!game.isGameOver) gameView.render(game.getState());
       break;
   }
 });
@@ -241,25 +313,10 @@ gameView.render(game.getState()); //вызывает метод render из кл
 
 /* 22.07.2026 написал метод hasCollution(). */
 
-/* Получим кнопку, созданную в HTML (Начать новую игру) (23.07.2026) */
-const newGame = document.querySelector(".NewGame");
-//повешаем обработчик клика на кнопку
-newGame.addEventListener("click", () => {
-  /* При нажатии на кнопку вызываем метод начала игры  */
-  game.createMultif();
-  /* При нажатии вызов метода формирования нового кубика сверху поля с примером */
-  game.createNewWork();
-  // сброс подсветки
-  game.answerColumn = [];
-  //вызов render() и getState()
-  gameView.render(game.getState());
-});
-
 /* 24.07.2026.
 Сделаем в HTML контейнер для кнопок с выбор множителя для таблицы умножения. Затем получим контейнер
 в коде JS чтобы в цикле назначит имя кнопки */
 
-const multipButtons = document.querySelector("#multiplicationTableButton");
 //напишем цикл for для
 for (let i = 1; i <= 10; i++) {
   // в цикле создадим кнопки с множителями от 1 до 10.
@@ -274,8 +331,17 @@ for (let i = 1; i <= 10; i++) {
 
   //навешаем обработчик клика на каждую кнопку
   btnMult.addEventListener("click", () => {
-    //в классе game вызовим метод startTable(i). (выше создадим его в классе)ъ
+    multipButtons.style.display = "none";
+    root.style.display = "block";
+    gameView.canvas.style.display = "block";
+    notificationWindow.style.display = "none";
     game.startTable(i);
     gameView.render(game.getState());
   });
 }
+multipButtons.style.display = "grid";
+root.style.display = "none";
+
+/*
+1. нужно создать чтобы кнопки с множителем были при открытии страницы и при нажатии начиналась новая игра с выбранной таблицей. 
+2. после окончания игры нужн опоказать сколько ошибок было и опять вывести меню с выбором таблицы  */
