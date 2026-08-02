@@ -1,0 +1,27 @@
+body {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+#consent-popup {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  padding: 2rem, 4rem;
+  background: #f31010;
+  transition: opacity 1s ease;
+  text-align: center;
+}
+#consent-popup.hidden {
+  opacity: 0;
+}
+#modalConditions {  
+  max-width: 600px;
+  max-height: 800px;
+  border: 2px solid #f31010;
+  text-align: center;
+  margin: auto;
+  top: 100px;
+}
+.hidden {
+  display: none;
+}

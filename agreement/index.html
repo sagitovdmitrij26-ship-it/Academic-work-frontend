@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Политика использования cookies</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Политика использования cookies</h1>
+
+    <section>
+      <h2>Что такое cookies?</h2>
+      <p>
+        Cookies — это небольшие текстовые файлы, которые сайт сохраняет в
+        браузере пользователя. Они помогают запоминать настройки, сохранять
+        сессию и делать работу с сайтом удобнее.
+      </p>
+    </section>
+
+    <section>
+      <h2>Какие cookies мы используем</h2>
+      <ul>
+        <li>
+          <strong>Необходимые</strong> — обеспечивают базовую работу сайта и
+          безопасность.
+        </li>
+        <li>
+          <strong>Функциональные</strong> — запоминают ваши предпочтения,
+          например язык интерфейса.
+        </li>
+        <li>
+          <strong>Аналитические</strong> — помогают понять, как посетители
+          используют сайт, чтобы улучшать его.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Атрибуты cookies</h2>
+      <p>При установке cookies могут применяться следующие параметры:</p>
+      <ul>
+        <li>
+          <strong>HttpOnly</strong> — cookie недоступна для JavaScript и
+          защищена от XSS-атак.
+        </li>
+        <li>
+          <strong>Secure</strong> — cookie передаётся только по защищённому
+          протоколу HTTPS.
+        </li>
+        <li>
+          <strong>SameSite</strong> — ограничивает отправку cookie при переходах
+          с других сайтов.
+        </li>
+        <li>
+          <strong>Max-Age</strong> — задаёт срок хранения cookie в браузере.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Управление cookies</h2>
+      <p>
+        Вы можете удалить cookies или запретить их сохранение в настройках
+        браузера. Обратите внимание: отключение необходимых cookies может
+        повлиять на работу отдельных функций сайта.
+      </p>
+      <p>
+        Продолжая использовать сайт, вы соглашаетесь с использованием cookies в
+        соответствии с настоящей политикой.
+      </p>
+    </section>
+
+    <!-- Создание окна с принятием использования  cookies ------------------------------------------------------------------------------------------------------>
+    <div id="consent-popup" class="hidden">
+      <p>
+        Используя наш сайт, вы соглашаетесь с нашими
+        <a href="#" id="openConditions">условиями использования</a>. Их необходимо
+        <a href="#" id="accept">принять</a> перед использованием сайта.
+      </p>
+    </div>
+
+    <!-- Создание модального окна с условиями использования сайта ---------------------------------------------------------------------------------------------->
+    <div id="modalConditions" class="hidden">
+      <h3>Условия использования</h3>
+      <p>
+        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Eius voluptate
+        consequuntur omnis culpa est dignissimos obcaecati, minus quis ducimus
+        in placeat dolorum nesciunt fuga rem accusamus eum recusandae dolor
+        perspiciatis.
+        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Eius voluptate
+        consequuntur omnis culpa est dignissimos obcaecati, minus quis ducimus
+        in placeat dolorum nesciunt fuga rem accusamus eum recusandae dolor
+        perspiciatis.
+        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Eius voluptate
+        consequuntur omnis culpa est dignissimos obcaecati, minus quis ducimus
+        in placeat dolorum nesciunt fuga rem accusamus eum recusandae dolor
+        perspiciatis.
+      </p>
+      <button id="closeModal">Закрыть</button>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
