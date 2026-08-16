@@ -5,6 +5,7 @@
 
 const multipButtons = document.querySelector("#multiplicationTableButton");
 const root = document.querySelector("#root"); //Получение контейнера root в JS
+
 /*=========================================1.создадим класс view для отображения холста на экране======================================*/
 //===================================================================================================================================
 class view {
@@ -26,7 +27,7 @@ class view {
     this.element.append(this.canvas); // добавляем на страницу игровое поле (canvas)
   }
 
-   renderEndScreen({ mistakes }) {
+  renderEndScreen({ mistakes }) {
     this.clearField();
     this.ctx.fillStyle = "#333";
     this.ctx.fillRect(0, 0, this.width, this.height);
@@ -35,7 +36,11 @@ class view {
     this.ctx.textAlign = "center";
     this.ctx.textBaseline = "middle";
     this.ctx.fillText("Игра окончена", this.width / 2, this.height / 2 - 30);
-    this.ctx.fillText(`Ошибок: ${mistakes}`, this.width / 2, this.height / 2 + 20);
+    this.ctx.fillText(
+      `Ошибок: ${mistakes}`,
+      this.width / 2,
+      this.height / 2 + 20,
+    );
   }
 
   /* 10. Напишем основной метод, который вызывает остальные методы дял работы игры=======================================================  */
@@ -167,6 +172,7 @@ class Game {
 
   endGame() {
     this.isGameOver = true;
+    controller.stop();
     gameView.renderEndScreen({ mistakes: this.mistakes });
     root.style.display = "block";
     gameView.canvas.style.display = "block";
@@ -197,12 +203,13 @@ class Game {
   /*5. теперь создадим метод для создания нового падающего кубика сверху страницы ==============================*/
   createNewWork() {
     if (this.remainingB.length === 0) {
-      this.endGame();
+      //если массив с числами будет пустой
+      this.endGame(); //игра заканчивается
       return;
     }
 
     const index = Math.floor(Math.random() * this.remainingB.length);
-    this.b = this.remainingB.splice(index, 1)[0];
+    this.b = this.remainingB[index]; // только выбираем число, не удаляем
 
     /* В таком случае правильный ответ будет расчитываться следующим образом */
     this.answer = this.a * this.b; // например a=2 * (0.2 * 10 + 1) = 2 * 3 = 6
@@ -245,6 +252,10 @@ class Game {
       const isCorrect = this.bottomAnswer[this.pieceX] === this.answer;
 
       if (isCorrect) {
+        const index = this.remainingB.indexOf(this.b);
+        if (index != -1) {
+          this.remainingB.splice(index, 1);
+        }
         this.score += 1;
         this.answerColumn.push(this.pieceX);
         notificationWindow.style.display = "block";
@@ -278,8 +289,60 @@ class Game {
   }
 }
 
+/* ====================================================================================================================================================== */
+/* Создание класса controller (пауза, падение, движение, таймер) */
+class Controller {
+  constructor(game, gameView) {
+    this.game = game;
+    this.gameView = gameView;
+    this.fallTimer = null;
+    this.isPaused = false;
+    this.fallSpeed = 500;
+  }
+
+  startAutoFall() {
+    this.stopAutoFall();
+    this.fallTimer = setInterval(() => {
+      if (this.game.isGameOver || this.isPaused) {
+        if (this.game.isGameOver) this.stop();
+        return;
+      }
+      this.game.moveIsDown();
+      if (!this.game.isGameOver) {
+        this.gameView.render(this.game.getState());
+      } else {
+        this.stop();
+      }
+    }, this.fallSpeed);
+  }
+
+  stopAutoFall() {
+    if (this.fallTimer) {
+      clearInterval(this.fallTimer);
+      this.fallTimer = null;
+    }
+  }
+
+  stop() {
+    this.isPaused = false;
+    this.stopAutoFall();
+  }
+
+  startGame(tableNumber) {
+    this.stop();
+    multipButtons.style.display = "none";
+    root.style.display = "block";
+    this.gameView.canvas.style.display = "block";
+    notificationWindow.style.display = "none";
+    this.game.startTable(tableNumber);
+    this.gameView.render(this.game.getState());
+    this.startAutoFall();
+  }
+}
+
 const gameView = new view(root, 600, 600, 20, 10);
 const game = new Game();
+const controller = new Controller(game, gameView);
 document.querySelector("section").appendChild(notificationWindow);
 
 /* назначим клавишам движение блока */
@@ -331,12 +394,7 @@ for (let i = 1; i <= 10; i++) {
 
   //навешаем обработчик клика на каждую кнопку
   btnMult.addEventListener("click", () => {
-    multipButtons.style.display = "none";
-    root.style.display = "block";
-    gameView.canvas.style.display = "block";
-    notificationWindow.style.display = "none";
-    game.startTable(i);
-    gameView.render(game.getState());
+    controller.startGame(i);
   });
 }
 multipButtons.style.display = "grid";
