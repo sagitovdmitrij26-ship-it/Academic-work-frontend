@@ -1,0 +1,7 @@
+.title {
+  text-align: center;
+}
+.todoList {
+  border: 1px solid red;
+  min-height: 50px;
+}
